@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi Calculadora</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="hander.css">
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+        <div class="calc-container">
+
+            <nav class="tool-nav">
+                <button onclick="abrirModulo('calculadora')" class="nav-btn active" id="btn-calc">
+                    <i class="fas fa-calculator"></i>
+                </button>
+                <button onclick="abrirModulo('moedas')" class="nav-btn" id="btn-moedas">
+                    <i class="fas fa-coins"></i>
+                </button>
+                <button onclick="abrirModulo('conversores')" class="nav-btn" id="btn-conv">
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+                <button onclick="abrirModulo('financeiro')" class="nav-btn" id="btn-fin">
+                    <i class="fas fa-percentage"></i>
+                </button>
+            </nav>
+
+            <div class="display-section">
+                <input type="text" id="main-display" placeholder="0" readonly>
+            </div>
+
+            <div id="mod-calculadora" class="modulo active">
+                <div class="top-controls-grid">
+                    <button class="btn-clear span-2" onclick="limparVisor()">AC (Limpar)</button>
+                    <button class="btn-del span-2" onclick="apagarNoCursor()">⌫ Apagar</button>
+                </div>
+
+                <div class="standard-keys">
+                    <button onclick="inserirNoCursor('7')">7</button>
+                    <button onclick="inserirNoCursor('8')">8</button>
+                    <button onclick="inserirNoCursor('9')">9</button>
+                    <button class="op" onclick="inserirNoCursor('/')">÷</button>
+
+                    <button onclick="inserirNoCursor('4')">4</button>
+                    <button onclick="inserirNoCursor('5')">5</button>
+                    <button onclick="inserirNoCursor('6')">6</button>
+                    <button class="op" onclick="inserirNoCursor('*')">×</button>
+
+                    <button onclick="inserirNoCursor('1')">1</button>
+                    <button onclick="inserirNoCursor('2')">2</button>
+                    <button onclick="inserirNoCursor('3')">3</button>
+                    <button class="op" onclick="inserirNoCursor('-')">-</button>
+
+                    <button onclick="inserirNoCursor('0')">0</button>
+                    <button onclick="inserirNoCursor('.')">.</button>
+                    <button class="btn-equal" onclick="calcular()">=</button>
+                    <button class="op" onclick="inserirNoCursor('+')">+</button>
+                </div>
+            </div>
+
+            <div id="mod-moedas" class="modulo">
+                <h3>Conversor de Moedas</h3>
+                <div class="tool-form">
+                    <input type="number" id="valorMoeda" placeholder="Valor">
+                    <div class="select-group">
+                        <select id="moedaDe">
+                            <option value="BRL">Real (BRL)</option>
+                            <option value="USD">Dólar (USD)</option>
+                            <option value="EUR">Euro (EUR)</option>
+                        </select>
+                        <select id="moedaPara">
+                            <option value="USD">Dólar (USD)</option>
+                            <option value="BRL">Real (BRL)</option>
+                            <option value="EUR">Euro (EUR)</option>
+                        </select>
+                    </div>
+                    <button class="btn-acao" onclick="converterMoeda()">Converter</button>
+                    <p id="resultadoMoeda"
+                        style="text-align: center; font-weight: bold; margin-top: 10px; color: var(--azul-brilhante);">
+                    </p>
+                </div>
+            </div>
+
+            <div id="mod-conversores" class="modulo">
+                <h3>Conversor de Medidas</h3>
+                <div class="tool-form">
+                    <input type="number" id="valorConversao" placeholder="Valor">
+                    <select id="tipoConversao">
+                        <option value="km-m">KM → Metros</option>
+                        <option value="m-km">Metros → KM</option>
+                        <option value="c-f">Celsius → Fahrenheit</option>
+                        <option value="f-c">Fahrenheit → Celsius</option>
+                    </select>
+                    <button class="btn-acao" onclick="converterMedida()">Converter</button>
+                    <p id="resultadoConversao"
+                        style="text-align: center; font-weight: bold; margin-top: 10px; color: var(--azul-brilhante);">
+                    </p>
+                </div>
+            </div>
+
+            <div id="mod-financeiro" class="modulo">
+                <h3>Cálculo de Juros</h3>
+                <div class="tool-form">
+                    <input type="number" id="valorInicial" placeholder="Valor Inicial (R$)">
+                    <input type="number" id="taxaJuros" placeholder="Taxa Mensal (%)">
+                    <input type="number" id="tempoJuros" placeholder="Tempo (Meses)">
+                    <button class="btn-acao" onclick="calcularJuros()">Calcular Juros</button>
+                    <p id="resultadoJuros"
+                        style="text-align: center; font-weight: bold; margin-top: 10px; color: var(--azul-brilhante);">
+                    </p>
+                </div>
+            </div>
+
+        </div>
+        <aside class="side-panel">
+            <div class="note-box">
+                <h4><i class="fas fa-sticky-note"></i> Bloco de Notas</h4>
+                <textarea id="notepad" placeholder="Digite algo para salvar ou enviar..."></textarea>
+                <button onclick="enviarWhatsApp()" class="btn-zap">
+                    <i class="fab fa-whatsapp"></i> Enviar p/ WhatsApp
+                </button>
+            </div>
+
+            <div class="history-box">
+                <h4><i class="fas fa-history"></i> Histórico</h4>
+                <div id="history-list"></div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="portfolio-footer">
+        <p>Desenvolvido por <strong>Rafaela Syang</strong> | 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
